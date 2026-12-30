@@ -1,14 +1,24 @@
 class Student:
     def __init__(self,id,name,department,marks):
-        self.id=id
-        self.name=name
-        self.department=department
-        self.marks=marks
+         if id <= 0:
+            raise ValueError("Student ID must be positive")
+         if not name.strip():
+            raise ValueError("Student name cannot be empty")
+         if not department.strip():
+            raise ValueError("Department cannot be empty")
+         if len(marks) != 4:
+            raise ValueError("Student must have exactly 4 subject marks")
+         for mark in marks:
+            if mark < 0 or mark > 100:
+                raise ValueError("Marks must be between 0 and 100")
+         self.id=id
+         self.name=name
+         self.department=department
+         self.marks=marks
     def __len__(self):
         return len(self.marks)
     def __str__(self):
         return f"student id:{self.id} \n Name:{self.name}\n Student Department:{self.department}"
-
     def display_details(self):
         print("student id:",self.id)
         print("student name: ",self.name)
@@ -39,6 +49,11 @@ class Student:
         else:
             return "Grade: F"
 
-s1=Student(101,"joshitha","Cse",[56,78,96,78])
-s2=Student(102,"junnu","Aiml",[34,67,89,60])
-print(s1)
+s1=Student(101,"josh","Cse",[56,78,96,78])
+try:
+    s1.display_details()
+except ValueError as e:
+    print("Error:", e)
+finally:
+    print("student validation complete")
+
